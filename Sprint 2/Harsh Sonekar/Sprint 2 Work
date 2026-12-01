@@ -1,0 +1,13 @@
+
+## Sprint Report – Harsh Sonekar
+
+During this sprint, I focused on developing Mini Games using Godot Engine and GDScript. I explored the Godot Engine interface and its core features to understand the fundamentals of game development and build an organized game structure.
+
+I worked on implementing game logic using GDScript, handling player inputs, and managing interactions within the games. I also explored Godot's Node and Scene system to organize different game elements and make the development process more modular and manageable.
+
+Further, I worked on player controls, game mechanics, collision detection, and UI elements to improve gameplay and user interaction. I also practiced debugging, testing, and fixing errors to ensure the games functioned as expected.
+
+I gained practical experience in using GDScript functions, signals, and scene management to handle different game events and interactions. I also explored how Godot Engine supports 2D game development and simplifies the implementation of game mechanics.
+
+Overall, this sprint helped me strengthen my understanding of game development, improve my programming logic, and gain hands-on experience with Godot Engine and GDScript.
+

@@ -1,0 +1,64 @@
+[gd_scene load_steps=8 format=3 uid="uid://lumora_main"]
+
+[ext_resource type="Script" path="res://scripts/jungle_level.gd" id="1_jungle"]
+[ext_resource type="Script" path="res://scripts/player_2d.gd" id="2_plr"]
+[ext_resource type="Script" path="res://scripts/lumi_companion_2d.gd" id="3_lum"]
+
+[sub_resource type="RectangleShape2D" id="SubResource_pcol"]
+size = Vector2(24, 18)
+
+[sub_resource type="RectangleShape2D" id="SubResource_lcol"]
+size = Vector2(18, 14)
+
+[sub_resource type="Gradient" id="SubResource_grad"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="SubResource_light"]
+gradient = SubResource("SubResource_grad")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_jungle")
+
+[node name="GameWorld" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Player" type="CharacterBody2D" parent="GameWorld"]
+position = Vector2(45, 175)
+script = ExtResource("2_plr")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="GameWorld/Player"]
+
+[node name="Collision" type="CollisionShape2D" parent="GameWorld/Player"]
+position = Vector2(0, 10)
+shape = SubResource("SubResource_pcol")
+
+[node name="Camera" type="Camera2D" parent="GameWorld/Player"]
+position_smoothing_enabled = true
+limit_left = 0
+limit_top = 0
+limit_right = 1800
+limit_bottom = 480
+
+[node name="BackAnchor" type="Marker2D" parent="GameWorld/Player"]
+position = Vector2(-2, -8)
+
+[node name="Lumi" type="CharacterBody2D" parent="GameWorld"]
+position = Vector2(25, 175)
+script = ExtResource("3_lum")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="GameWorld/Lumi"]
+
+[node name="Collision" type="CollisionShape2D" parent="GameWorld/Lumi"]
+position = Vector2(0, 6)
+shape = SubResource("SubResource_lcol")
+
+[node name="AuraLight" type="PointLight2D" parent="GameWorld/Lumi"]
+color = Color(1, 0.88, 0.52, 1)
+energy = 0.8
+texture = SubResource("SubResource_light")
+texture_scale = 2.5
