@@ -1,0 +1,47 @@
+b98d2c1 | 2026-11-29 | Merge pull request #1 from HarshKulhade/Harsh_WorkBranch
+Harsh work branch
+1d7674e | 2026-11-29 | Enhance agent functionality and response handling; integrate session configuration and output validation; replace LumiSysPrompt file with a constant definition.
+
+ app/Agent.py                  | 19 ++++++----
+ app/graph.py                  |  5 +--
+ app/main.py                   | 16 +++------
+ app/nodes/output_validator.py |  5 +--
+ app/nodes/resp_generator.py   | 26 +++++++++++++-
+ app/prompts/LumiSysPrompt.py  | 82 +++++++++++++++++++++++++++++++++++++++++++
+ app/prompts/LumiSysPrompt.txt | 34 ------------------
+ app/state.py                  |  6 ++--
+ 8 files changed, 133 insertions(+), 60 deletions(-)
+
+8f5b479 | 2026-11-29 | Refactor input_validator to return LumiState; add output_validator function; update LumiSysPrompt
+
+ app/Agent.py                  | 26 ++++++++++++++++++++++++++
+ app/nodes/input_validator.py  |  2 +-
+ app/nodes/output_validator.py | 11 +++++++++++
+ app/prompts/LumiSysPrompt.txt |  4 +++-
+ 4 files changed, 41 insertions(+), 2 deletions(-)
+
+b094084 | 2026-11-28 | Implement input validation and routing logic; define ChatInput schema
+
+ app/graph.py                 | 70 ++++++++++++++++++++++++++++++++++++++++++++
+ app/main.py                  | 45 ++++++++++++++++++++++++++++
+ app/nodes/input_validator.py | 21 +++++++++++--
+ app/nodes/resp_generator.py  |  1 +
+ app/schemas.py               | 12 ++++++++
+ app/state.py                 |  4 +--
+ 6 files changed, 148 insertions(+), 5 deletions(-)
+
+0691f0a | 2026-11-27 | Add input validator function and define LumiState TypedDict
+
+ app/nodes/input_validator.py |  4 ++++
+ app/state.py                 | 17 +++++++++++++++++
+ 2 files changed, 21 insertions(+)
+
+392e7eb | 2026-11-27 | files Added
+
+ app/nodes/input_validator.py  |  0
+ app/nodes/output_validator.py |  0
+ app/nodes/resp_generator.py   |  0
+ app/nodes/safetyfallback.py   |  0
+ app/prompts/LumiSysPrompt.txt | 32 ++++++++++++++++++++++++++++++++
+ app/state.py                  |  0
+ 6 files changed, 32 insertions(+)

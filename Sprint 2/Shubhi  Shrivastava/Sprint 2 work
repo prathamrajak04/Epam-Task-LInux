@@ -1,0 +1,11 @@
+1. LangGraph: Studied the fundamentals of LangGraph and understood how it helps build structured AI workflows. Learned about nodes, edges, and state management, and practised implementing basic workflows to understand how different steps of an AI application can be connected and executed.
+
+2. Retrieval-Augmented Generation (RAG): Learned the fundamentals of RAG and understood how it combines information retrieval with Large Language Models (LLMs). Explored how relevant information can be retrieved from external knowledge sources and used to generate more accurate and context-aware responses.
+
+3. AI Agents: Explored the concept and working of AI agents. Created and experimented with basic agents to understand how they use instructions, tools, and language models to perform tasks. Learned the basic workflow of agent execution and task handling.
+
+4. FastAPI: Studied FastAPI and its role in backend development. Learned how APIs are created, how endpoints handle client requests, and how FastAPI can be used to connect frontend applications with backend services.
+
+5. WebSockets: Studied WebSocket communication and understood how it enables continuous, two-way communication between a client and a server. Learned how WebSockets differ from traditional HTTP request-response communication and why they are useful for real-time applications.
+
+6. Python WebSocket Implementation: Practically implemented a basic WebSocket application using Python. Created a client-server connection, established communication, and experimented with exchanging messages between the client and server. This helped me understand the practical working of real-time communication.
