@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cnyft6fh1865w"]
+
+[ext_resource type="Texture2D" uid="uid://ci4whov8ojnli" path="res://assets/campfire.png" id="1_m47ar"]
+[ext_resource type="Script" path="res://scripts/components/interactable_area.gd" id="2_interact"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_al4r6"]
+radius = 51.1967
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=186718021]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1375826799]
+position = Vector2(0.8656, 1.3603)
+scale = Vector2(0.0862, 0.0862)
+texture = ExtResource("1_m47ar")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2015049209]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("2_interact")
+interaction_type = &"campfire"
+prompt_text = "Rest at Campfire"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1014276347]
+position = Vector2(0, 1.3603)
+shape = SubResource("CircleShape2D_al4r6")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=177177394]
+polygon = PackedVector2Array(11.377, -20.157, 1.979, -21.022, -12.49, -18.425, -16.323, -26.711, -33.883, -16.941, -27.947, -8.285, -29.802, -7.049, -39.571, -7.049, -41.179, 4.823, -29.307, 4.946, -24.485, 13.974, -35.367, 17.312, -31.286, 27.082, -18.302, 27.576, -16.694, 20.651, -0.742, 25.35, 14.716, 22.753, 19.662, 30.544, 36.727, 19.909, 31.657, 11.748, 26.958, 11.377, 30.173, 1.36, 43.281, 1.608, 41.426, -9.646, 35.491, -10.635, 26.587, -7.296, 23.743, -13.603, 34.007, -19.909, 27.824, -29.06, 15.21, -28.071)

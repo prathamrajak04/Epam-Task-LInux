@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://vx6h2csdhx1c"]
+
+[ext_resource type="Script" uid="uid://b3c57v0febrtt" path="res://scripts/ui/start_screen.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://wl603avpq1r8" path="res://assets/ui/start_screen_bg.png" id="2_bg"]
+[ext_resource type="Texture2D" uid="uid://dqciawuhxm4rg" path="res://assets/ui/start_screen_components.png" id="3_comp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_quote"]
+atlas = ExtResource("3_comp")
+region = Rect2(597, 733, 854, 198)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gear"]
+atlas = ExtResource("3_comp")
+region = Rect2(1763, 1774, 189, 184)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_logo"]
+atlas = ExtResource("3_comp")
+region = Rect2(205, 80, 1631, 578)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_start"]
+atlas = ExtResource("3_comp")
+region = Rect2(313, 950, 1421, 413)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_settings"]
+atlas = ExtResource("3_comp")
+region = Rect2(477, 1373, 1094, 175)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_about"]
+atlas = ExtResource("3_comp")
+region = Rect2(477, 1583, 1094, 175)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_quit"]
+atlas = ExtResource("3_comp")
+region = Rect2(477, 1792, 1094, 175)
+
+[node name="StartScreen" type="Control" unique_id=584910797]
+texture_filter = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1079555061]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="QuotePill" type="TextureRect" parent="." unique_id=2020382748]
+layout_mode = 1
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 274.0
+offset_bottom = 82.0
+texture = SubResource("AtlasTexture_quote")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TopSettingsButton" type="TextureButton" parent="." unique_id=1459669219]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -80.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 80.0
+grow_horizontal = 0
+mouse_default_cursor_shape = 2
+texture_normal = SubResource("AtlasTexture_gear")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Logo" type="TextureRect" parent="." unique_id=522732496]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -260.0
+offset_top = 136.0
+offset_right = 260.0
+offset_bottom = 320.0
+grow_horizontal = 2
+texture = SubResource("AtlasTexture_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ButtonMenu" type="VBoxContainer" parent="." unique_id=1645220361]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -215.0
+offset_top = -410.0
+offset_right = 215.0
+offset_bottom = -70.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="StartJourneyButton" type="TextureButton" parent="ButtonMenu" unique_id=318546281]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(430, 125)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+texture_normal = SubResource("AtlasTexture_start")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="SettingsButton" type="TextureButton" parent="ButtonMenu" unique_id=1170037944]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(330, 53)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+texture_normal = SubResource("AtlasTexture_settings")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="AboutButton" type="TextureButton" parent="ButtonMenu" unique_id=1588551862]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(330, 53)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+texture_normal = SubResource("AtlasTexture_about")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="QuitButton" type="TextureButton" parent="ButtonMenu" unique_id=655542117]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(330, 53)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+texture_normal = SubResource("AtlasTexture_quit")
+ignore_texture_size = true
+stretch_mode = 5

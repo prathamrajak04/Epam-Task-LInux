@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://87kue1t3saqh"]
+
+[ext_resource type="Texture2D" uid="uid://bql303hsxcwn6" path="res://assets/minigame teleporter.png" id="1_3fow4"]
+[ext_resource type="Script" path="res://scripts/components/interactable_area.gd" id="2_interact"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interact"]
+radius = 44.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ralei"]
+size = Vector2(6.5, 5.5)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_al4r6"]
+a = Vector2(5, 6)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_ralei"]
+a = Vector2(-5, 5)
+b = Vector2(0, 9)
+
+[node name="minigame_teleporter" type="StaticBody2D" unique_id=4159681]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1683274419]
+position = Vector2(-0.1237, -0.1237)
+scale = Vector2(0.0532, 0.0532)
+texture = ExtResource("1_3fow4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1886708311]
+position = Vector2(-16.5, 15.75)
+shape = SubResource("RectangleShape2D_ralei")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1722647413]
+position = Vector2(16.25, 16)
+shape = SubResource("RectangleShape2D_ralei")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="." unique_id=1128529847]
+position = Vector2(-19, -22)
+shape = SubResource("SegmentShape2D_al4r6")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="." unique_id=1269294874]
+position = Vector2(19, -21)
+shape = SubResource("SegmentShape2D_ralei")
+
+[node name="InteractionZone" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("2_interact")
+interaction_type = &"minigame_teleporter"
+prompt_text = "Enter Mini-Game"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionZone"]
+shape = SubResource("CircleShape2D_interact")

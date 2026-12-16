@@ -1,0 +1,152 @@
+[gd_scene format=3 uid="uid://dkr02yxtpp0sl"]
+
+[ext_resource type="Texture2D" uid="uid://bnxuyrmfr411c" path="res://assets/uni_tele_sheet.png" id="2_rnjyy"]
+[ext_resource type="Texture2D" uid="uid://bfukkx2h3ct7g" path="res://assets/uni_tele_swirl.png" id="3_4vge2"]
+[ext_resource type="Script" path="res://scripts/components/interactable_area.gd" id="4_interact"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_04qyp"]
+atlas = ExtResource("3_4vge2")
+region = Rect2(159, 177, 583, 442)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j7wrs"]
+atlas = ExtResource("3_4vge2")
+region = Rect2(772, 177, 583, 442)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fws66"]
+atlas = ExtResource("3_4vge2")
+region = Rect2(1385, 177, 583, 442)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hh0fu"]
+atlas = ExtResource("3_4vge2")
+region = Rect2(1998, 177, 583, 442)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3m5ht"]
+atlas = ExtResource("3_4vge2")
+region = Rect2(159, 619, 583, 442)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dubn7"]
+atlas = ExtResource("3_4vge2")
+region = Rect2(772, 619, 583, 442)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_08kqv"]
+atlas = ExtResource("3_4vge2")
+region = Rect2(1385, 619, 583, 442)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f6ptj"]
+atlas = ExtResource("3_4vge2")
+region = Rect2(1998, 619, 583, 442)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hsdmi"]
+atlas = ExtResource("3_4vge2")
+region = Rect2(159, 1061, 583, 442)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ifa78"]
+atlas = ExtResource("3_4vge2")
+region = Rect2(772, 1061, 583, 442)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xtx0q"]
+atlas = ExtResource("3_4vge2")
+region = Rect2(1385, 1061, 583, 442)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3kg8w"]
+atlas = ExtResource("3_4vge2")
+region = Rect2(1998, 1061, 583, 442)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ralei"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_04qyp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j7wrs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fws66")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hh0fu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3m5ht")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dubn7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_08kqv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f6ptj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hsdmi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ifa78")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xtx0q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3kg8w")
+}],
+"loop": 1,
+"name": &"rotation",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_al4r6"]
+size = Vector2(290, 83)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interact"]
+radius = 220.0
+
+[node name="uni_tele" type="StaticBody2D" unique_id=1820845582]
+scale = Vector2(0.3, 0.3)
+collision_layer = 8
+collision_mask = 2
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1081210967]
+position = Vector2(13, -82)
+scale = Vector2(0.73355263, 0.73355263)
+texture = ExtResource("2_rnjyy")
+region_enabled = true
+region_rect = Rect2(1438.3108, 186.14539, 455.74182, 304.3897)
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=1659906167]
+position = Vector2(20, -79)
+scale = Vector2(0.80210924, 0.8021091)
+texture = ExtResource("2_rnjyy")
+region_enabled = true
+region_rect = Rect2(2007.6239, 132.84183, 633.7003, 403.29318)
+
+[node name="swirl" type="AnimatedSprite2D" parent="." unique_id=1339469690]
+position = Vector2(16.666668, -283.33334)
+scale = Vector2(0.8861946, 0.8314479)
+sprite_frames = SubResource("SpriteFrames_ralei")
+animation = &"rotation"
+autoplay = "rotation"
+frame_progress = 0.54252285
+
+[node name="frame" type="Sprite2D" parent="." unique_id=1628933252]
+position = Vector2(13.333333, -273.33337)
+scale = Vector2(0.7409178, 0.7409178)
+texture = ExtResource("2_rnjyy")
+region_enabled = true
+region_rect = Rect2(728.89307, 53.617615, 569.9061, 523.72797)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=823402966]
+position = Vector2(21.666672, -123)
+shape = SubResource("RectangleShape2D_al4r6")
+
+[node name="InteractionZone" type="Area2D" parent="."]
+position = Vector2(15, -120)
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("4_interact")
+interaction_type = &"uni_teleporter"
+prompt_text = "Enter Universe Portal"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionZone"]
+shape = SubResource("CircleShape2D_interact")

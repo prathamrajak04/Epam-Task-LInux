@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://bspsfhalludlm"]
+
+[ext_resource type="Script" uid="uid://bh07772pixcfc" path="res://scripts/ui/hud.gd" id="1_hud_script"]
+[ext_resource type="Script" uid="uid://18ptm2wmlveb" path="res://scripts/ui/virtual_joystick.gd" id="2_joy_script"]
+[ext_resource type="Texture2D" uid="uid://cshygy0q44ju1" path="res://assets/ui/lumi_chat_button.png" id="2_oj5la"]
+[ext_resource type="Texture2D" uid="uid://it5usnikg5xp" path="res://assets/ui/pause_button.png" id="3_gss2c"]
+[ext_resource type="Texture2D" uid="uid://dyee4t2qdug6n" path="res://assets/ui/JoystickPack.png" id="4_joystick"]
+[ext_resource type="Texture2D" uid="uid://86up3yn0njyx" path="res://assets/ui/interaction_button.png" id="6_h022r"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_joy_base"]
+atlas = ExtResource("4_joystick")
+region = Rect2(52, 38, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_joy_knob"]
+atlas = ExtResource("4_joystick")
+region = Rect2(132, 741, 140, 141)
+
+[node name="Hud" type="Control" unique_id=1538587625]
+texture_filter = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_hud_script")
+
+[node name="LumiChatButton" type="TextureButton" parent="." unique_id=1294683460]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 36.0
+offset_top = 37.0
+offset_right = 132.0
+offset_bottom = 125.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("2_oj5la")
+texture_pressed = ExtResource("2_oj5la")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="PauseButton" type="TextureButton" parent="." unique_id=1264684217]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -124.0
+offset_top = 37.0
+offset_right = -28.0
+offset_bottom = 125.0
+grow_horizontal = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("3_gss2c")
+texture_pressed = ExtResource("3_gss2c")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="VirtualJoystick" type="Control" parent="." unique_id=437903257]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 36.0
+offset_top = -220.0
+offset_right = 216.0
+offset_bottom = -40.0
+grow_vertical = 0
+script = ExtResource("2_joy_script")
+
+[node name="Base" type="TextureRect" parent="VirtualJoystick" unique_id=586662823]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("AtlasTexture_joy_base")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Knob" type="TextureRect" parent="VirtualJoystick" unique_id=368653655]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 54.0
+offset_right = 126.0
+offset_bottom = 126.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_joy_knob")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="InteractButton" type="TextureButton" parent="." unique_id=1169617135]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -176.0
+offset_top = -212.0
+offset_right = -32.0
+offset_bottom = -68.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("6_h022r")
+texture_pressed = ExtResource("6_h022r")
+ignore_texture_size = true
+stretch_mode = 5
