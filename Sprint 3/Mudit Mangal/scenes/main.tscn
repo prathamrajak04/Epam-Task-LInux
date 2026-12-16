@@ -1,0 +1,229 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/lumi.tscn" id="3_lumi"]
+[ext_resource type="PackedScene" path="res://scenes/hindrance.tscn" id="4_hindrance"]
+[ext_resource type="PackedScene" path="res://scenes/question_popup.tscn" id="5_popup"]
+[ext_resource type="Texture2D" path="res://assets/sprites/portal.png" id="6_portal"]
+[ext_resource type="Texture2D" path="res://assets/sprites/background/jungle_tile.png" id="7_bg"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_exit"]
+radius = 56.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud"]
+bg_color = Color(0.08, 0.1, 0.16, 0.85)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.55, 0.65, 0.85, 0.6)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_win"]
+bg_color = Color(0.1, 0.15, 0.22, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5, 0.92, 0.72, 0.9)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(1, 1)
+motion_mirroring = Vector2(1656, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("7_bg")
+centered = false
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="SpawnPortal" type="Node2D" parent="World"]
+position = Vector2(100, 525)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/SpawnPortal"]
+position = Vector2(0, -68)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("6_portal")
+
+[node name="Tag" type="Label" parent="World/SpawnPortal"]
+offset_left = -40.0
+offset_top = -188.0
+offset_right = 40.0
+offset_bottom = -164.0
+theme_override_colors/font_color = Color(0.65, 0.9, 1, 1)
+text = "START"
+horizontal_alignment = 1
+
+[node name="ExitPortal" type="Area2D" parent="World"]
+position = Vector2(2600, 525)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/ExitPortal"]
+position = Vector2(0, -68)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("6_portal")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/ExitPortal"]
+position = Vector2(0, -10)
+shape = SubResource("CircleShape2D_exit")
+
+[node name="Tag" type="Label" parent="World/ExitPortal"]
+offset_left = -40.0
+offset_top = -188.0
+offset_right = 40.0
+offset_bottom = -164.0
+theme_override_colors/font_color = Color(0.6, 1, 0.78, 1)
+text = "EXIT"
+horizontal_alignment = 1
+
+[node name="Player" parent="World" instance=ExtResource("2_player")]
+position = Vector2(100, 525)
+
+[node name="Lumi" parent="World" instance=ExtResource("3_lumi")]
+position = Vector2(60, 515)
+
+[node name="Hindrances" type="Node2D" parent="World"]
+y_sort_enabled = true
+
+[node name="Hindrance1" parent="World/Hindrances" instance=ExtResource("4_hindrance")]
+position = Vector2(680, 525)
+question = "\"I made one mistake today, so the whole day is ruined.\""
+choice_1 = "One setback doesn't erase the rest of my day."
+choice_2 = "Everything I try always goes wrong."
+correct_choice = 1
+
+[node name="Hindrance2" parent="World/Hindrances" instance=ExtResource("4_hindrance")]
+position = Vector2(1220, 525)
+question = "\"They haven't replied yet—they must be upset with me.\""
+choice_1 = "I definitely said something terrible."
+choice_2 = "They might simply be busy right now."
+correct_choice = 2
+
+[node name="Hindrance3" parent="World/Hindrances" instance=ExtResource("4_hindrance")]
+position = Vector2(1760, 525)
+question = "\"This task feels too huge to even begin.\""
+choice_1 = "Take one tiny 5-minute step first."
+choice_2 = "Avoid it completely until I feel fearless."
+correct_choice = 1
+
+[node name="Hindrance4" parent="World/Hindrances" instance=ExtResource("4_hindrance")]
+position = Vector2(2240, 525)
+question = "\"What if tomorrow is too overwhelming to handle?\""
+choice_1 = "Rehearse every worst-case scenario tonight."
+choice_2 = "Focus on what I can care for right now."
+correct_choice = 2
+
+[node name="QuestionPopup" parent="." instance=ExtResource("5_popup")]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(100, 485)
+limit_left = 0
+limit_top = 0
+limit_bottom = 720
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
+
+[node name="HUD" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="TopBar" type="PanelContainer" parent="HUD"]
+offset_left = 18.0
+offset_top = 18.0
+offset_right = 330.0
+offset_bottom = 62.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud")
+
+[node name="StatusLabel" type="Label" parent="HUD/TopBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "  Worry Stones: 0   |   Speed: 100%  "
+vertical_alignment = 1
+
+[node name="ControlsHint" type="Label" parent="HUD"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -250.0
+offset_top = 24.0
+offset_right = -20.0
+offset_bottom = 52.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.85, 0.9, 0.96, 0.9)
+text = "Move: WASD / Arrow Keys"
+horizontal_alignment = 2
+
+[node name="FeedbackLabel" type="Label" parent="HUD"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -360.0
+offset_top = -54.0
+offset_right = 360.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 18
+text = "Walk to the right exit portal."
+horizontal_alignment = 1
+
+[node name="WinPanel" type="PanelContainer" parent="HUD"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.0
+offset_top = -105.0
+offset_right = 230.0
+offset_bottom = 105.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_win")
+
+[node name="Margin" type="MarginContainer" parent="HUD/WinPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="HUD/WinPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="WinTitle" type="Label" parent="HUD/WinPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 1, 0.78, 1)
+theme_override_font_sizes/font_size = 24
+text = "Journey Complete!"
+horizontal_alignment = 1
+
+[node name="WinBody" type="Label" parent="HUD/WinPanel/Margin/VBox"]
+layout_mode = 2
+text = "You and Lumi reached the exit portal."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ReplayButton" type="Button" parent="HUD/WinPanel/Margin/VBox"]
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Play Again"
