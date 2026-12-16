@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cr4prcenb3jcu"]
+
+[ext_resource type="Texture2D" uid="uid://ckq2n6uq5ykw8" path="res://Assets/Map/Bridge_Choice.png" id="1_7ap1n"]
+
+[node name="Map" type="Sprite2D" unique_id=680436778]
+
+[node name="BridgeChoice" type="Sprite2D" parent="." unique_id=2141146782]
+position = Vector2(621.0001, 194)
+scale = Vector2(1.6138391, 1.9179896)
+texture = ExtResource("1_7ap1n")
