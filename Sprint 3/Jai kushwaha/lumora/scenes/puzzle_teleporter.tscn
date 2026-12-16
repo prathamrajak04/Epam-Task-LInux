@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://co41m474lev3h"]
+
+[ext_resource type="Texture2D" uid="uid://boa6brtqf62ih" path="res://assets/puzzle teleporter.png" id="1_1gm6m"]
+[ext_resource type="Script" path="res://scripts/components/interactable_area.gd" id="2_interact"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interact"]
+radius = 44.0
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=519377724]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1641415181]
+position = Vector2(-0.1237, -0.1237)
+scale = Vector2(0.0532, 0.0532)
+texture = ExtResource("1_1gm6m")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=587531551]
+polygon = PackedVector2Array(-22.259, 3.339, -22.135, 10.758, -24.732, 15.087, -25.103, 19.167, -15.829, 21.888, -9.398, 19.909, 9.646, 20.404, 15.087, 21.270, 23.372, 22.259, 24.361, 13.974, 21.641, 9.893, 21.146, 4.204, 9.522, 13.479, -9.893, 13.479)
+
+[node name="InteractionZone" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("2_interact")
+interaction_type = &"puzzle_teleporter"
+prompt_text = "Enter Puzzle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionZone"]
+shape = SubResource("CircleShape2D_interact")

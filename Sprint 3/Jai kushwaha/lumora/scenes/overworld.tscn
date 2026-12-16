@@ -1,0 +1,246 @@
+[gd_scene format=3 uid="uid://blwu02fyttwts"]
+
+[ext_resource type="Texture2D" uid="uid://8ptoi145uadm" path="res://assets/clear_sky.png" id="1_3gvrs"]
+[ext_resource type="PackedScene" uid="uid://do8xg1i7bk307" path="res://scenes/player.tscn" id="1_m1b5j"]
+[ext_resource type="Texture2D" uid="uid://15ryy54uni6y" path="res://assets/map_matched.png" id="1_u2ss0"]
+[ext_resource type="PackedScene" uid="uid://cnyft6fh1865w" path="res://scenes/campfire.tscn" id="3_u2ss0"]
+[ext_resource type="PackedScene" uid="uid://dkr02yxtpp0sl" path="res://scenes/node_2d.tscn" id="4_356oe"]
+[ext_resource type="Script" uid="uid://crndd0mnwggs1" path="res://scripts/world/cloud_layer.gd" id="5_cloud_script"]
+[ext_resource type="Texture2D" uid="uid://b2vrgddd4o2m5" path="res://assets/cloud_small.png" id="6_cloud_s"]
+[ext_resource type="Texture2D" uid="uid://dna0iva52m0ga" path="res://assets/cloud_medium.png" id="7_cloud_m"]
+[ext_resource type="Texture2D" uid="uid://bjtvmxbqrppa3" path="res://assets/cloud_large.png" id="8_cloud_l"]
+[ext_resource type="PackedScene" uid="uid://de085jaw5buti" path="res://scenes/lumi.tscn" id="10_nesqq"]
+[ext_resource type="PackedScene" uid="uid://bspsfhalludlm" path="res://scenes/ui/hud.tscn" id="11_hud"]
+[ext_resource type="PackedScene" uid="uid://87kue1t3saqh" path="res://scenes/minigame_teleporter.tscn" id="12_rklxl"]
+[ext_resource type="PackedScene" uid="uid://co41m474lev3h" path="res://scenes/puzzle_teleporter.tscn" id="13_dbwep"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lsky2"]
+size = Vector2(83.6936, 18.803406)
+
+[node name="Overworld" type="Node2D" unique_id=111512447 groups=["campfires"]]
+
+[node name="SkyBackground" type="Sprite2D" parent="." unique_id=1848591238]
+z_index = -10
+position = Vector2(959.99994, -442.00003)
+scale = Vector2(1.1764706, 1.2261438)
+texture = ExtResource("1_3gvrs")
+
+[node name="Clouds" type="Node2D" parent="." unique_id=1920001001 groups=["clouds"]]
+z_index = -5
+script = ExtResource("5_cloud_script")
+
+[node name="CloudGroup1" type="Node2D" parent="Clouds" unique_id=1920001002 groups=["clouds"]]
+position = Vector2(-120, -1080)
+scale = Vector2(2.4, 2.4)
+metadata/speed_scale = 0.75
+
+[node name="Cloud1" type="Sprite2D" parent="Clouds/CloudGroup1" unique_id=1920001003]
+texture = ExtResource("8_cloud_l")
+
+[node name="Cloud2" type="Sprite2D" parent="Clouds/CloudGroup1" unique_id=1920001004]
+position = Vector2(95, 18)
+texture = ExtResource("6_cloud_s")
+
+[node name="CloudGroup2" type="Node2D" parent="Clouds" unique_id=1920001005 groups=["clouds"]]
+position = Vector2(520, -960)
+scale = Vector2(2, 2)
+metadata/speed_scale = 1.1
+
+[node name="Cloud1" type="Sprite2D" parent="Clouds/CloudGroup2" unique_id=1920001006]
+texture = ExtResource("7_cloud_m")
+
+[node name="Cloud2" type="Sprite2D" parent="Clouds/CloudGroup2" unique_id=1920001007]
+position = Vector2(-85, 22)
+texture = ExtResource("6_cloud_s")
+
+[node name="Cloud3" type="Sprite2D" parent="Clouds/CloudGroup2" unique_id=1920001008]
+position = Vector2(92, 14)
+texture = ExtResource("6_cloud_s")
+
+[node name="CloudGroup3" type="Node2D" parent="Clouds" unique_id=1920001009 groups=["clouds"]]
+position = Vector2(1280, -1140)
+scale = Vector2(2.6, 2.6)
+metadata/speed_scale = 0.85
+
+[node name="Cloud1" type="Sprite2D" parent="Clouds/CloudGroup3" unique_id=1920001010]
+texture = ExtResource("8_cloud_l")
+
+[node name="Cloud2" type="Sprite2D" parent="Clouds/CloudGroup3" unique_id=1920001011]
+position = Vector2(105, -12)
+texture = ExtResource("7_cloud_m")
+
+[node name="CloudGroup4" type="Node2D" parent="Clouds" unique_id=1920001012 groups=["clouds"]]
+position = Vector2(1980, -920)
+scale = Vector2(2.2, 2.2)
+metadata/speed_scale = 1.2
+
+[node name="Cloud1" type="Sprite2D" parent="Clouds/CloudGroup4" unique_id=1920001013]
+texture = ExtResource("8_cloud_l")
+
+[node name="Cloud2" type="Sprite2D" parent="Clouds/CloudGroup4" unique_id=1920001014]
+position = Vector2(-95, 16)
+texture = ExtResource("6_cloud_s")
+
+[node name="CloudGroup5" type="Node2D" parent="Clouds" unique_id=1920001015 groups=["clouds"]]
+position = Vector2(-340, -520)
+scale = Vector2(2.2, 2.2)
+metadata/speed_scale = 0.95
+
+[node name="Cloud1" type="Sprite2D" parent="Clouds/CloudGroup5" unique_id=1920001016]
+texture = ExtResource("7_cloud_m")
+
+[node name="Cloud2" type="Sprite2D" parent="Clouds/CloudGroup5" unique_id=1920001017]
+position = Vector2(88, 18)
+texture = ExtResource("6_cloud_s")
+
+[node name="CloudGroup6" type="Node2D" parent="Clouds" unique_id=1920001018 groups=["clouds"]]
+position = Vector2(1740, -540)
+scale = Vector2(2.4, 2.4)
+metadata/speed_scale = 1.05
+
+[node name="Cloud1" type="Sprite2D" parent="Clouds/CloudGroup6" unique_id=1920001019]
+texture = ExtResource("8_cloud_l")
+
+[node name="Cloud2" type="Sprite2D" parent="Clouds/CloudGroup6" unique_id=1920001020]
+position = Vector2(-100, 14)
+texture = ExtResource("7_cloud_m")
+
+[node name="Cloud3" type="Sprite2D" parent="Clouds/CloudGroup6" unique_id=1920001021]
+position = Vector2(110, 20)
+texture = ExtResource("6_cloud_s")
+
+[node name="CloudGroup7" type="Node2D" parent="Clouds" unique_id=1920001022 groups=["clouds"]]
+position = Vector2(-240, 120)
+scale = Vector2(2.5, 2.5)
+metadata/speed_scale = 0.9
+
+[node name="Cloud1" type="Sprite2D" parent="Clouds/CloudGroup7" unique_id=1920001023]
+texture = ExtResource("8_cloud_l")
+
+[node name="Cloud2" type="Sprite2D" parent="Clouds/CloudGroup7" unique_id=1920001024]
+position = Vector2(100, -14)
+texture = ExtResource("7_cloud_m")
+
+[node name="CloudGroup8" type="Node2D" parent="Clouds" unique_id=1920001025 groups=["clouds"]]
+position = Vector2(880, 260)
+scale = Vector2(2.1, 2.1)
+metadata/speed_scale = 1.25
+
+[node name="Cloud1" type="Sprite2D" parent="Clouds/CloudGroup8" unique_id=1920001026]
+texture = ExtResource("7_cloud_m")
+
+[node name="Cloud2" type="Sprite2D" parent="Clouds/CloudGroup8" unique_id=1920001027]
+position = Vector2(90, 16)
+texture = ExtResource("6_cloud_s")
+
+[node name="Cloud3" type="Sprite2D" parent="Clouds/CloudGroup8" unique_id=1920001028]
+position = Vector2(-80, 10)
+texture = ExtResource("6_cloud_s")
+
+[node name="CloudGroup9" type="Node2D" parent="Clouds" unique_id=1920001029 groups=["clouds"]]
+position = Vector2(2120, 40)
+scale = Vector2(2.3, 2.3)
+metadata/speed_scale = 1.0
+
+[node name="Cloud1" type="Sprite2D" parent="Clouds/CloudGroup9" unique_id=1920001030]
+texture = ExtResource("8_cloud_l")
+
+[node name="Cloud2" type="Sprite2D" parent="Clouds/CloudGroup9" unique_id=1920001031]
+position = Vector2(-98, 20)
+texture = ExtResource("6_cloud_s")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=767257240]
+position = Vector2(1011.4178, -489.6949)
+texture = ExtResource("1_u2ss0")
+
+[node name="player" parent="." unique_id=337312986 instance=ExtResource("1_m1b5j")]
+
+[node name="world_boundries" type="StaticBody2D" parent="." unique_id=940024079]
+visible = false
+collision_mask = 2
+
+[node name="outer_boundry" type="CollisionPolygon2D" parent="world_boundries" unique_id=515954236]
+position = Vector2(868, -397)
+build_mode = 1
+polygon = PackedVector2Array(-835.036, 491.947, -775.803, 508.023, -511.54, 416.762, -570.155, 378.922, -570.774, 330.941, -424.36, 284.321, -448.968, 323.645, -383.799, 337.619, -334.583, 379.54, -397.155, 405.508, -377.122, 425.418, -162.818, 456.704, -124.855, 470.059, -187.427, 492.689, -71.681, 525.335, 87.47, 491.947, 27.495, 468.699, 68.797, 426.778, 193.2, 432.095, 199.259, 459.424, 252.433, 471.419, 323.661, 453.365, 278.402, 422.821, 313.027, 404.767, 299, 372, 424.816, 311.032, 416.901, 294.338, 496.662, 256.374, 546.621, 273.687, 651.114, 253.035, 611.172, 209.878, 659.77, 188.485, 690.438, 195.162, 829.432, 116.638, 740.026, 78.922, 664.346, 88.567, 641.963, 65.566, 667.932, 44.42, 585.079, 12.269, 748.311, -42.389, 674.362, -69.718, 582.73, -145.027, 440.768, -186.206, 341.221, -214.524, 209.399, -231.466, 250.454, -266.709, 206.555, -280.683, 266.407, -327.303, 384.873, -313.947, 480.092, -327.303, 417.52, -348.572, 449.424, -378.498, 490.108, -349.932, 682.4, -434.392, 621.188, -494.368, 614.51, -533.568, 557.256, -552.859, 589.284, -644.739, 432.112, -717.946, 149.919, -718.564, 116.654, -702.612, 7.586, -703.354, -87.633, -680.724, -56.965, -586.866, -92.332, -554.219, -174.813, -528.251, -201.4, -489.669, -208.696, -434.392, -294.64, -409.166, -370.444, -427.715, -457.625, -386.536, -565.456, -351.293, -540.848, -322.604, -620, -298, -648.68, -260.031, -612.076, -145.522, -652.07556, -122.519485, -688, -109, -709.273, -89.627, -688, -58, -662, -41, -635, -28, -601, -23, -596, 8, -558.16, 45.41, -594.764, 97.965, -678.606, 165.855, -624.071, 206.539, -724.607, 285.682, -862.365, 322.903, -972.793, 365.566, -910.84, 424.181, -1016.075, 511.362, -942.868, 567.256)
+
+[node name="inner_boundry" type="CollisionPolygon2D" parent="world_boundries" unique_id=1081422236]
+build_mode = 1
+polygon = PackedVector2Array(210.965, -662.819, 350.701, -596.908, 432.069, -566.117, 528.648, -586.645, 485.49, -612.242, 577.741, -635.738, 541.88, -662.077, 600.371, -684.707, 599.629, -703.751, 787.098, -689.159, 803.174, -641.55, 863.891, -612.242, 932.028, -577.123, 973.083, -546.331, 1057.914, -539.035, 1134.831, -508.986, 1121.599, -492.168, 1075.474, -465.828, 1032.316, -451.978, 942.292, -468.054, 911.5, -477.576, 816.405, -426.257, 758.532, -420.445, 712.407, -451.978, 667.024, -469.538, 615.828, -461.5, 577.741, -471.64, 546.95, -459.274, 585.779, -509.728, 607.667, -500.206, 670.734, -514.18, 710.923, -500.948, 781.286, -522.96, 834.707, -529.514, 858.079, -539.035, 857.337, -552.267, 819.992, -567.601, 819.992, -590.354, 787.098, -607.914, 726.999, -607.172, 686.067, -595.424, 634.13, -608.656, 628.194, -626.216, 604.823, -624.732, 588.005, -592.457, 599.629, -575.639, 604.081, -556.595, 534.46, -534.707, 522.836, -519.25, 554.988, -522.218, 517.642, -484.13, 486.974, -479.06, 458.409, -459.274, 360.964, -485.614, 243.858, -548.557)
+
+[node name="Inner_boundry_2" type="CollisionPolygon2D" parent="world_boundries" unique_id=1338029787]
+build_mode = 1
+polygon = PackedVector2Array(826.793, -692.127, 849.423, -660.841, 881.945, -645.507, 939.2, -624.237, 892.704, -642.91, 926.587, -678.772, 997.197, -688.17, 1048.392, -710.8, 1071.022, -749.382, 1050.989, -756.678, 1003.133, -754.081, 981.121, -763.973, 1024.402, -795.26, 1088.953, -813.314, 1128.277, -818.631, 1166.859, -796.002, 1202.102, -767.312, 1227.452, -765.334, 1248.104, -772.011, 1292.003, -815.911, 1241.426, -806.636, 1203.462, -811.212, 1172.176, -824.567, 1203.462, -842.498, 1176.875, -865.87, 1112.943, -881.822, 1088.335, -885.161, 1039.736, -872.547, 1004.493, -857.213, 969.126, -852.514, 927.205, -861.789, 975.804, -827.906, 967.889, -815.293, 924.608, -831.863, 905.936, -815.293, 949.835, -775.969, 938.582, -763.973, 885.284, -756.678, 848.681, -766.694, 834.707, -744.064, 860.676, -723.413, 833.471, -708.821)
+
+[node name="under_bridge_boundry" type="CollisionPolygon2D" parent="world_boundries" unique_id=1204398339]
+build_mode = 1
+polygon = PackedVector2Array(503.916, -356.884, 520.486, -280.956, 551.772, -260.305, 502.556, -237.057, 504.534, -197.115, 626.958, -105.977, 710.923, -93.24, 793.405, -139.86, 851.278, -137.263, 895.919, -151.855, 929.184, -144.559, 960.47, -155.194, 991.014, -142.58, 1021.682, -159.893, 1026.381, -173.124, 1046.29, -184.501, 1062.242, -173.124, 1082.275, -189.077, 1104.163, -186.48, 1102.926, -203.792, 1058.903, -217.766, 1072.259, -276.381, 1068.92, -292.333, 1038.376, -306.925, 1060.264, -370.115, 1120.115, -342.91, 1142.745, -259.687, 1200, -209.728, 1239.324, -225.062, 1271.599, -226.175, 1301.525, -258.326, 1389.447, -289.365, 1442.25, -280.338, 1422.959, -263.644, 1276.546, -199.093, 1315.87, -167.189, 1424.567, -261.542, 1472.918, -292.951, 1480.956, -329.555, 1434.336, -331.533, 1419.621, -356.142, 1349.752, -359.481, 1270.61, -320.899, 1224.608, -302.226, 1176.752, -306.307, 1128.153, -354.905, 1209.398, -386.809, 1183.429, -406.719, 1118.137, -416.735, 1100.824, -432.687, 1132.11, -455.317, 1054.328, -418.714, 1037.015, -415.375, 1055.565, -402.762, 1021.063, -384.831, 959.728, -402.143, 950.453, -376.793, 1058.903, -287.634, 1021.063, -260.305, 905.194, -233.1, 847.321, -256.348, 809.975, -221.723, 868.59, -200.453, 861.294, -184.501, 778.813, -183.141, 756.183, -152.473, 696.95, -131.204, 632.275, -145.177, 640.931, -169.167, 578.483, -190.437, 593.693, -208.491, 517.147, -229.761, 578.483, -275.021, 670.239, -229.761, 758.78, -230.379, 820.734, -279.596, 727.494, -281.698, 663.561, -296.29, 611.748, -313.603, 554.493, -335.614)
+
+[node name="wall_boundry_1" type="CollisionPolygon2D" parent="world_boundries" unique_id=1993374394]
+build_mode = 1
+polygon = PackedVector2Array(669.25, -890.354, 657.131, -827.04, 696.702, -805.029, 750.618, -811.088, 757.79, -775.35, 800.701, -776.463, 806.76, -802.926, 767.189, -798.475, 767.189, -815.54, 847.444, -853.998, 842.003, -871.063, 774.361, -890.849, 728.112, -887.016, 674.196, -893.57)
+
+[node name="wall_boundry_2" type="CollisionPolygon2D" parent="world_boundries" unique_id=1294358850]
+build_mode = 1
+polygon = PackedVector2Array(445.919, -340.684, 454.946, -331.533, 449.258, -280.338, 408.697, -250.536, 356.636, -239.035, 337.222, -250.536, 360.346, -272.424, 356.265, -282.811, 405.359, -294.435, 407.09, -307.172, 442.58, -322.506, 426.875, -336.48)
+
+[node name="upper_island_1" type="CollisionPolygon2D" parent="world_boundries" unique_id=1121041826]
+build_mode = 1
+polygon = PackedVector2Array(1323.536, -999.794, 1405.771, -886.274, 1440.395, -886.645, 1409.975, -925.721, 1436.562, -936.232, 1430.626, -952.803, 1458.697, -1037.634, 1435.82, -1030.585, 1403.174, -1029.843, 1380.668, -1008.821, 1337.757, -1015.87)
+
+[node name="upper_island_2" type="CollisionPolygon2D" parent="world_boundries" unique_id=491033509]
+build_mode = 1
+polygon = PackedVector2Array(783.265, -1084.625, 833.965, -1046.537, 902.226, -1049.505, 938.211, -1007.584, 1025.886, -975.433, 1155.482, -963.809, 1236.356, -957.873, 1234.501, -987.18, 1272.465, -974.443, 1345.548, -865.375, 1343.569, -849.794, 1242.292, -865.375, 1210.016, -879.72, 1180.832, -906.307, 1137.057, -914.097, 1102.926, -935.49, 1026.875, -915.952, 929.431, -929.678, 876.875, -959.851, 807.626, -975.433, 798.846, -992.003)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="world_boundries" unique_id=1613644740]
+position = Vector2(1289.248, -154.35315)
+rotation = -0.36587068
+scale = Vector2(1.1474493, 1.1578683)
+shape = SubResource("RectangleShape2D_lsky2")
+
+[node name="camfires" type="Node2D" parent="." unique_id=54661844]
+y_sort_enabled = true
+position = Vector2(169, -52)
+
+[node name="campfire" parent="camfires" unique_id=1003074305 instance=ExtResource("3_u2ss0")]
+position = Vector2(242, -635)
+
+[node name="campfire2" parent="camfires" unique_id=186718021 instance=ExtResource("3_u2ss0")]
+position = Vector2(782, -249)
+
+[node name="campfire3" parent="camfires" unique_id=832794011 instance=ExtResource("3_u2ss0")]
+position = Vector2(1427, -231)
+
+[node name="uni_tele" parent="." unique_id=1820845582 instance=ExtResource("4_356oe")]
+position = Vector2(1150, -1060)
+
+[node name="Lumi" parent="." unique_id=513404171 instance=ExtResource("10_nesqq")]
+position = Vector2(-29, -13)
+
+[node name="HudLayer" type="CanvasLayer" parent="." unique_id=1930001001]
+layer = 5
+
+[node name="Hud" parent="HudLayer" unique_id=1930001002 instance=ExtResource("11_hud")]
+
+[node name="minigames" type="Node2D" parent="." unique_id=1968209585]
+
+[node name="minigame_teleporter" parent="minigames" unique_id=4159681 instance=ExtResource("12_rklxl")]
+position = Vector2(1404, -530)
+
+[node name="minigame_teleporter2" parent="minigames" unique_id=492500769 instance=ExtResource("12_rklxl")]
+position = Vector2(859, -104)
+
+[node name="minigame_teleporter3" parent="minigames" unique_id=1682764114 instance=ExtResource("12_rklxl")]
+position = Vector2(730, -569)
+
+[node name="puzzles" type="Node2D" parent="." unique_id=50708429]
+position = Vector2(422, -180)
+
+[node name="StaticBody2D" parent="puzzles" unique_id=519377724 instance=ExtResource("13_dbwep")]
+position = Vector2(394, -742)
+
+[node name="StaticBody2D2" parent="puzzles" unique_id=1950480593 instance=ExtResource("13_dbwep")]
+position = Vector2(233, -24)
+
+[node name="StaticBody2D3" parent="puzzles" unique_id=1558852640 instance=ExtResource("13_dbwep")]
+position = Vector2(-167, -294)
