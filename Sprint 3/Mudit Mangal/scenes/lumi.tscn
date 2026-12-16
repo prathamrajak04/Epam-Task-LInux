@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/lumi.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/lumi_frames.tres" id="2_frames"]
+
+[node name="Lumi" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Shadow" type="Polygon2D" parent="."]
+position = Vector2(0, 4)
+color = Color(0, 0, 0, 0.25)
+polygon = PackedVector2Array(-18, 0, -12, 5, 0, 7, 12, 5, 18, 0, 12, -5, 0, -7, -12, -5)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -34)
+scale = Vector2(0.45, 0.45)
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"
