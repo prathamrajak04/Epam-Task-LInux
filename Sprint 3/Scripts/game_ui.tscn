@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dxr6brhuj1xy2"]
+
+[node name="GameUI" type="CanvasLayer" unique_id=751115555]
+
+[node name="Control" type="Control" parent="." unique_id=740218046]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
